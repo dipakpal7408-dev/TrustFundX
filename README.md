@@ -123,10 +123,13 @@ npm.cmd run build
 
 ## GitHub Pages Deployment (Frontend Only)
 
+- **Verified Live Frontend URL:** https://dipakpal7408-dev.github.io/TrustFundX/
+- **Repository:** https://github.com/dipakpal7408-dev/TrustFundX
+
 GitHub Pages hosts **only the static React/Vite frontend** (`frontend/dist`); it does not run a blockchain node, backend server, or database.
-- `vite.config.js` sets `base: './'` and `App.jsx` uses `HashRouter` so routes and page refreshes load without 404 errors on `/TrustFundX/`.
-- Smart contracts must be deployed separately (e.g., to Sepolia using environment secrets in `.env` from `.env.example`, never committed to Git).
-- Automated GitHub Actions deployment workflow (`.github/workflows/deploy-pages.yml`) is scheduled for **Phase 8**.
+- `vite.config.js` sets `base: './'` and `App.jsx` uses `HashRouter` so routes and full page refreshes load without 404 errors on `/TrustFundX/`.
+- [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) automatically installs dependencies (`npm ci`), runs `npm run lint` and `npm run build`, and deploys `frontend/dist` to GitHub Pages on every push to `main`.
+- Smart contracts run separately (locally on Hardhat `31337` or optionally deployed to Sepolia using environment secrets in `.env` from `.env.example`, never committed to Git; public Sepolia contract address can be passed via GitHub repository variable `vars.VITE_CONTRACT_ADDRESS`).
 
 ---
 
@@ -144,14 +147,14 @@ GitHub Pages hosts **only the static React/Vite frontend** (`frontend/dist`); it
 
 ## Documentation Index
 
-- [Software Requirements Specification (SRS)](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/SRS.md)
-- [System Architecture & 10 Diagrams](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Architecture.md)
-- [Approved Business Rules](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Business-Rules.md)
-- [Testing & Verification Report](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Testing.md)
-- [User Manual](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/User-Manual.md)
-- [India Legal & Regulatory Research](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/India-Legal-Research.md)
-- [B.Tech CSE Project Report (27 Sections)](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Project-Report.md)
-- [PPT Outline, Live Demo Script & 55 Viva Q&As](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/PPT-And-Viva.md)
+- [Software Requirements Specification (SRS)](docs/SRS.md)
+- [System Architecture & 10 Diagrams](docs/Architecture.md)
+- [Approved Business Rules](docs/Business-Rules.md)
+- [Testing & Verification Report](docs/Testing.md)
+- [User Manual](docs/User-Manual.md)
+- [India Legal & Regulatory Research](docs/India-Legal-Research.md)
+- [B.Tech CSE Project Report (27 Sections)](docs/Project-Report.md)
+- [PPT Outline, Live Demo Script & 55 Viva Q&As](docs/PPT-And-Viva.md)
 
 ---
 

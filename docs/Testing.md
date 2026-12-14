@@ -53,7 +53,18 @@ npm.cmd run build
 
 ---
 
-## 4. Remaining Manual Browser Tests
+## 4. Live GitHub Pages Deployment Verification (Phase 8)
 
-- Interactive browser testing of MetaMask popups (`eth_requestAccounts`, `wallet_addEthereumChain`, account switching, signing/rejecting transactions in Chrome/Edge UI) must be executed manually by the team in a live browser with MetaMask installed.
-- Sepolia public testnet and GitHub Pages live URL verification remain for **Phase 8** (or optional Sepolia testnet deployment).
+- **Deployed URL:** https://dipakpal7408-dev.github.io/TrustFundX/
+- **Workflow Run:** `Deploy TrustFundX Frontend to GitHub Pages` (`completed / success` on `main`)
+- **Verified Browser Checks:**
+  - Home (`#/`), `#/dashboard`, `#/explore`, `#/create`, `#/campaign/1`, `#/milestones`, `#/profile`, `#/themes`, and `#/about` all rendered cleanly (`HTTP 200`, 0 console errors, 0 failed JS/CSS/favicon asset requests).
+  - Full page reload on `#/campaign/1` returned `200 OK` without 404 errors.
+  - Confirmed Dark Premium Black & Gold default theme (`data-theme="dark-premium"`), all 6 theme presets, Demo Controls panel, and clear `Wallet Notice` when MetaMask is absent.
+
+---
+
+## 5. Remaining Manual / Optional Tests
+
+- Interactive browser testing of MetaMask transaction popups against a local Hardhat node (`http://127.0.0.1:8545`, Chain ID `31337`) or Sepolia testnet must be run in a browser with MetaMask installed.
+- Optional public Sepolia contract deployment (`npx.cmd hardhat run scripts/deploy.js --network sepolia`) can be performed anytime by configuring a burner `.env` locally and setting GitHub repo variable `VITE_CONTRACT_ADDRESS`.

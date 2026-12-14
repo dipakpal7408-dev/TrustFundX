@@ -102,7 +102,7 @@ TrustFundX replaces centralized custody with programmable Ethereum escrow:
 
 ## 13. Requirement Analysis
 
-Full functional (`FR-1` to `FR-11`) and non-functional (`NFR-1` to `NFR-5`) requirements are detailed in [SRS.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/SRS.md), and all 12 approved governance rules are specified in [Business-Rules.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Business-Rules.md).
+Full functional (`FR-1` to `FR-11`) and non-functional (`NFR-1` to `NFR-5`) requirements are detailed in [SRS.md](SRS.md), and all 12 approved governance rules are specified in [Business-Rules.md](Business-Rules.md).
 
 ---
 
@@ -124,25 +124,25 @@ Full functional (`FR-1` to `FR-11`) and non-functional (`NFR-1` to `NFR-5`) requ
 
 ## 16. System Architecture
 
-TrustFundX uses a serverless Web3 architecture: **User → React + Vite (GitHub Pages) → `WalletContext` / `CampaignContext` → Ethers.js v6 (`web3ContractService`) → MetaMask → Ethereum EVM (`TrustFundX.sol`)**. No backend API or SQL database exists. Full architecture details are in [Architecture.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Architecture.md).
+TrustFundX uses a serverless Web3 architecture: **User → React + Vite (GitHub Pages) → `WalletContext` / `CampaignContext` → Ethers.js v6 (`web3ContractService`) → MetaMask → Ethereum EVM (`TrustFundX.sol`)**. No backend API or SQL database exists. Full architecture details are in [Architecture.md](Architecture.md).
 
 ---
 
 ## 17. UML Diagrams
 
-All 10 diagrams—System Architecture, Use Case, Blockchain Data Model, DFD Level 0, DFD Level 1, Activity, Sequence, Smart Contract Interaction, Campaign Lifecycle, and Milestone Voting Flowchart—are documented in Mermaid format in [Architecture.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Architecture.md).
+All 10 diagrams—System Architecture, Use Case, Blockchain Data Model, DFD Level 0, DFD Level 1, Activity, Sequence, Smart Contract Interaction, Campaign Lifecycle, and Milestone Voting Flowchart—are documented in Mermaid format in [Architecture.md](Architecture.md).
 
 ---
 
 ## 18. ER / Data Model
 
-Instead of normalized SQL tables with foreign-key joins, `TrustFundX.sol` stores `Campaign` and `Milestone` structs inside indexed `mapping` slots (`contributions`, `refundClaimed`, `hasVoted`, `voteChoice`) paired with 8 emitted event logs. See Diagram 3 in [Architecture.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Architecture.md) for the exact entity model and contrast analysis.
+Instead of normalized SQL tables with foreign-key joins, `TrustFundX.sol` stores `Campaign` and `Milestone` structs inside indexed `mapping` slots (`contributions`, `refundClaimed`, `hasVoted`, `voteChoice`) paired with 8 emitted event logs. See Diagram 3 in [Architecture.md](Architecture.md) for the exact entity model and contrast analysis.
 
 ---
 
 ## 19. Smart Contract Design
 
-Implemented in [contracts/TrustFundX.sol](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/contracts/TrustFundX.sol) (`524` lines):
+Implemented in [contracts/TrustFundX.sol](../contracts/TrustFundX.sol) (`524` lines):
 - Inherits OpenZeppelin `ReentrancyGuard`.
 - Implements Checks-Effects-Interactions (`releaseFunds` and `claimRefund`), `reservedAmount` over-commitment prevention, strict integer threshold `yesVotes * 2 > eligibleBase`, `receive()`/`fallback()` rejection, and zero cancellation functions.
 
@@ -169,7 +169,7 @@ Implemented in `frontend/src/` across 9 pages (`Home`, `Dashboard`, `Explore`, `
 - **Smart Contract Suite (`npx.cmd hardhat test`):** **26 passing, 0 failing** (tested creation, validation, boundaries, `50%` failure, `50/101` vs `51/101` wei rounding, `reservedAmount` guard, reentrancy, failed ETH transfers, and 100% refunds).
 - **Live RPC Integration Probe (`0x5FbDB2315678afecb367f032d93F642f64180aa3`):** Verified all 7 contract write operations + reads + events end-to-end on local Hardhat (`127.0.0.1:8545`).
 - **Frontend Verification:** `npm.cmd run lint` (**0 errors**, 33 files) and `npm.cmd run build` (**202 modules built cleanly**).
-- Full matrix documented in [Testing.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/Testing.md).
+- Full matrix documented in [Testing.md](Testing.md).
 
 ---
 
@@ -190,7 +190,7 @@ Implemented in `frontend/src/` across 9 pages (`Home`, `Dashboard`, `Explore`, `
 1. **Academic Testnet Only:** Not audited by a third-party security firm and not approved for real-money fundraising.
 2. **Whale Concentration:** Under `1 wei = 1 vote`, a single contributor supplying `> 50%` of funds can approve or block milestones.
 3. **Post-Goal Stalling:** Refunds trigger when fundraising fails by deadline; recovery of unreleased funds if a funded creator abandons the project indefinitely is out of scope for v1.
-4. **India Legal & Regulatory Constraints:** Public real-money deployment would require legal review under SEBI, Income Tax Act (VDA), PMLA/FIU-IND, RBI, and DPDP Act 2023 (see [India-Legal-Research.md](file:///c:/Users/ASUS/OneDrive/Desktop/TrustFundX/TrustFundX/docs/India-Legal-Research.md)).
+4. **India Legal & Regulatory Constraints:** Public real-money deployment would require legal review under SEBI, Income Tax Act (VDA), PMLA/FIU-IND, RBI, and DPDP Act 2023 (see [India-Legal-Research.md](India-Legal-Research.md)).
 
 ---
 
